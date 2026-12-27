@@ -19,14 +19,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 button[disabled]{opacity:.45;cursor:default}
 .c0{--c:var(--r);--i:#fff;--v:#111;--v2:#2c2c2c}.c1{--c:var(--b);--i:#fff;--v:#111;--v2:#2c2c2c}.c2{--c:var(--y);--i:#000;--v:#b80a1e;--v2:#dc2f43}
 .top{background:var(--c);color:var(--i)}
-.art{position:relative;overflow:hidden;min-height:200px;padding:14px 16px}
-.art p{font-weight:900;font-size:26px;line-height:1.18}
+.art{position:relative;overflow:hidden;min-height:170px}
 .disc{position:absolute;right:-60px;top:14px;border-radius:50%;width:270px;height:270px;background:repeating-radial-gradient(var(--v) 0 2px,var(--v2) 3px 4px)}
 .disc i{position:absolute;inset:32%;border-radius:50%;background:linear-gradient(90deg,#0000 58%,#000 58% 64%,#1356a2 64%) 0 100%/100% 54% no-repeat,linear-gradient(#f7d842 0 40%,#000 40% 46%,#fff 46%);animation:spin 7s linear infinite}
 .disc i::after{content:"";position:absolute;inset:44%;border-radius:50%;background:#000}
 @keyframes spin{to{transform:rotate(1turn)}}@media(prefers-reduced-motion:reduce){.disc i{animation:none}}
 .nm{font-weight:900;font-size:calc(76px*var(--z,1));line-height:.95;overflow:hidden;padding:14px 16px .1em}
-.wh{padding:6px 16px 16px;font-weight:700;font-size:22px;line-height:1.35}.wh span{display:block}
+.wh{padding:6px 16px 16px;font-weight:700;font-size:22px;line-height:1.35}.wh span,.wh b{display:block}.wh b{font-weight:900;font-size:26px;line-height:1.25}.wh b+span{margin-top:6px}
 .hear,.two a{color:var(--k);text-decoration:none;display:flex;align-items:center;gap:14px;padding:12px 16px;min-height:72px;font-weight:700;font-size:23px;line-height:1.2}
 .hear{background:var(--k);color:var(--w)}.hear svg{width:48px;height:48px;flex:none}
 .two{display:grid;grid-template-columns:1fr 1fr}.two>*{justify-content:center;text-align:center}.two>*+*{border-left:3px solid var(--k)}.two>:only-child{grid-column:1/3}
@@ -158,11 +157,11 @@ input,textarea{font:inherit;width:100%;border:3px solid var(--k);border-radius:0
   if (document.fonts) document.fonts.ready.then(fit), document.fonts.addEventListener('loadingdone', fit);
 
   function head() {
-    const g = S.gig, [wd, d, mo] = g.day.split(' ');
+    const g = S.gig, f = g.facts, long = s => s.replace(/^(\w+) (\d+) (\w+)/, (t, wd, d, mo) => `${DAYS[wd] || wd} ${d} ${MONTHS[mo] || mo}`);
     const listen = g.artists.map(a => link(a.spotify, `<svg viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="23" fill="#fff"/><path d="M17 12.5v21L35 23z"/></svg>${g.artists.length > 1 ? 'Listen to ' + esc(a.name) : 'Listen on Spotify'}`, 'hear')).join('');
     const more = g.artists.map(a => link(a.setlist, g.artists.length > 1 ? esc(a.name) + ' setlist' : /\/setlist\//.test(a.setlist) ? 'Last setlist' : 'Setlists')).join('') + link(g.url, 'Gig info');
-    return `<header class="top c${g.cover}"><div class="art"><div class="disc" aria-hidden="true"><i></i></div><p>${DAYS[wd] || esc(wd)}<br>${esc(d)}<br>${MONTHS[mo] || esc(mo)}</p></div>
-      <h1 class="nm">${esc(g.band)}</h1><div class="wh"><span>${esc(g.venue)}</span><span>${esc(g.time || 'Time to be confirmed')}</span>${g.sale.map(x => `<span>${esc(x)}</span>`).join('')}<span>${esc(g.notes)}</span></div></header>${listen}${more ? `<nav class="two">${more}</nav>` : ''}`;
+    return `<header class="top c${g.cover}"><div class="art"><div class="disc" aria-hidden="true"><i></i></div></div>
+      <h1 class="nm">${esc(g.band)}</h1><div class="wh">${f.dates.map(x => `<b>${esc(long(x))}</b>`).join('')}${f.rest.map(x => `<span>${esc(x)}</span>`).join('')}${g.time ? '' : '<span>Time to be confirmed</span>'}<span>${esc(g.notes)}</span></div></header>${listen}${more ? `<nav class="two">${more}</nav>` : ''}`;
   }
   const link = (url, text, cls = '') => /^https:/.test(url) ? `<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener">${text}</a>` : '';
 
@@ -226,7 +225,7 @@ input,textarea{font:inherit;width:100%;border:3px solid var(--k);border-radius:0
       t = `<h2>What about tickets?</h2><div class="opts col">${chip('plan', 'own', 'I\'ll get my own', D.plan === 'own')}${others.length ? chip('plan', 'will', 'I can buy for others too', D.plan === 'will') + chip('plan', 'need', 'Can someone get mine?', D.plan === 'need') : ''}</div>`;
       if (D.plan === 'will') t += `<h2>Who for?</h2><div class="opts">${others.map(p => chip('for', p.i, taken(p.i) ? p.name + ' has one' : p.name, D.for.has(p.i) && !taken(p.i), taken(p.i))).join('')}</div>`;
     }
-    return `<section class="box"><h2>${esc(my)}, are you in?</h2>
+    return `<section class="box"><h2>${esc(my)}, are you in${S.nights.length > 1 ? ' for ' + esc(S.gig.day) : ''}?</h2>
       <div class="pick">${CHOICES.map(s => `<button type="button" class="s${COLOUR[s]}" data-a="status" data-v="${s}" aria-pressed="${D.status === s}">${s}</button>`).join('')}</div>
       ${t}${D.status && S.nights.length > 1 ? `<div class="opts">${chip('all', '', `Same for all ${S.nights.length} nights`, D.all)}</div>` : ''}${D.status ? '<button type="button" class="go" data-a="answer">Save my answer</button>' : ''}</section>`;
   }
