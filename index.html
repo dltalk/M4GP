@@ -225,7 +225,7 @@ input,textarea{font:inherit;width:100%;border:3px solid var(--k);border-radius:0
       t = `<h2>What about tickets?</h2><div class="opts col">${chip('plan', 'own', 'I\'ll get my own', D.plan === 'own')}${others.length ? chip('plan', 'will', 'I can buy for others too', D.plan === 'will') + chip('plan', 'need', 'Can someone get mine?', D.plan === 'need') : ''}</div>`;
       if (D.plan === 'will') t += `<h2>Who for?</h2><div class="opts">${others.map(p => chip('for', p.i, taken(p.i) ? p.name + ' has one' : p.name, D.for.has(p.i) && !taken(p.i), taken(p.i))).join('')}</div>`;
     }
-    return `<section class="box"><h2>${esc(my)}, are you in${S.nights.length > 1 ? ' for ' + esc(S.gig.day) : ''}?</h2>
+    return `<section class="box"><h2>${esc(my)}, are you in${S.nights.length > 1 ? ' for ' + esc(S.gig.day).replace(/ /g, '&nbsp;') : ''}?</h2>
       <div class="pick">${CHOICES.map(s => `<button type="button" class="s${COLOUR[s]}" data-a="status" data-v="${s}" aria-pressed="${D.status === s}">${s}</button>`).join('')}</div>
       ${t}${D.status && S.nights.length > 1 ? `<div class="opts">${chip('all', '', `Same for all ${S.nights.length} nights`, D.all)}</div>` : ''}${D.status ? '<button type="button" class="go" data-a="answer">Save my answer</button>' : ''}</section>`;
   }
