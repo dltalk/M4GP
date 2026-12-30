@@ -117,6 +117,8 @@ input,textarea{font:inherit;width:100%;border:3px solid var(--k);border-radius:0
   const DAY = 864e5, utc = s => Date.UTC(...s.split('-').map((n, i) => n - (i === 1))), iso = t => new Date(t).toISOString().slice(0, 10);
   const mine = () => S.people.find(p => p.i === S.me);
   const id = name => S.names.indexOf(name);
+  // Guest 1 is someone new each gig, so his address is asked for every time. "perGig" means the script keeps it with the gig.
+  const guest = i => /^guest\b/i.test(S.names[i]), known = i => S.share.hasEmail[i] && (!guest(i) || S.share.perGig);
 
   function reset() {
     if (S.gigs || S.cal) return;
@@ -124,7 +126,7 @@ input,textarea{font:inherit;width:100%;border:3px solid var(--k);border-radius:0
     const bought = S.tickets.filter(t => t.by === my), got = S.tickets.find(t => t.for === my);
     D = {status: m.status, plan: m.plan, by: got ? id(got.by) : S.me, price: (bought.find(t => t.for !== my) || got || {}).price || '',
       for: new Set(m.plan === 'will' ? m.buyingFor.split(', ').filter(Boolean).map(id) : bought.map(t => id(t.for))),
-      to: new Set(S.host ? S.names.map((n, i) => i).filter(i => i && S.share.hasEmail[i] && !S.share.to.includes(i)) : []), emails: {}, note: ''};
+      to: new Set(S.host ? S.names.map((n, i) => i).filter(i => i && known(i) && !S.share.to.includes(i)) : []), emails: {}, note: ''};
     const [kind, time, ...place] = S.gig.pre.split(', ');
     D.kind = kind; D.time = to24(time); D.place = place.join(', '); D.gigTime = ''; D.planning = false; D.all = false;
     editing = !m.status;
@@ -191,12 +193,12 @@ input,textarea{font:inherit;width:100%;border:3px solid var(--k);border-radius:0
 
   function share() {
     const s = S.share, left = S.names.map((n, i) => i).filter(i => i && !s.to.includes(i));
-    const need = left.filter(i => D.to.has(i) && !s.hasEmail[i]);
+    const need = left.filter(i => D.to.has(i) && !known(i));
     const to = left.filter(i => D.to.has(i)).map(i => S.names[i]);
     if (s.skipped) return `<section class="box"><h2>You ignored this gig</h2><p>Your friends haven't been told about it.</p><button type="button" class="go alt" data-a="unskip">Put it back</button></section>`;
     return `<section class="box"><h2>Share it with</h2>
       <div class="opts">${left.map(i => chip('to', i, S.names[i], D.to.has(i))).join('')}</div>
-      ${need.map(i => `<label for="em${i}">Email for ${esc(S.names[i])} (saved for next time)<input id="em${i}" type="email" data-f="em" data-v="${i}" value="${esc(D.emails[i])}" autocomplete="off"></label>`).join('')}
+      ${need.map(i => `<label for="em${i}">Email for ${esc(S.names[i])} (${guest(i) ? 'just for this gig' : 'saved for next time'})<input id="em${i}" type="email" data-f="em" data-v="${i}" value="${esc(D.emails[i])}" autocomplete="off"></label>`).join('')}
       <label for="note">Add a message (optional)<textarea id="note" rows="2" maxlength="300" data-f="note">${esc(D.note)}</textarea></label>
       <div class="pair"><button type="button" class="go" data-a="share" ${to.length ? '' : 'disabled'}>Share</button>
       <button type="button" class="go alt" data-a="${D.more ? 'less' : 'skip'}">${D.more ? 'Cancel' : 'Ignore'}</button></div>
@@ -309,6 +311,10 @@ input,textarea{font:inherit;width:100%;border:3px solid var(--k);border-radius:0
     if (a === 'gig') return go('gig', {gig: v});
     if (a === 'paid') return go('paid', {gig, row: v, on: !b.classList.contains('on')});
     if (a === 'skip' || a === 'unskip') return go('skip', {gig, on: a === 'skip'});
+    if (a === 'share') {
+      const blank = [...D.to].find(i => !known(i) && !String(D.emails[i] || '').trim());
+      if (blank) { err = 'Enter an email address for ' + S.names[blank] + '.'; draw(); return document.getElementById('em' + blank).focus(); }
+    }
     if (a === 'share') return go('share', {gig, to: [...D.to], emails: D.emails, note: D.note});
     if (a === 'resend') return go('share', {gig, to: [D.who], emails: D.emails, again: true});
     if (a === 'again') D.again = true;
