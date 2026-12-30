@@ -257,7 +257,9 @@ input,textarea{font:inherit;width:100%;border:3px solid var(--k);border-radius:0
   function who() {
     const P = S.people, my = S.names[S.me];
     if (P.length < 2) return '';
-    const owe = S.tickets.filter(t => t.for !== t.by);
+    // A guest's money counts as settled once the gig is over, the same as on the sheet.
+    const over = S.gig.date < new Date().toLocaleDateString('en-CA', {timeZone: 'Australia/Melbourne'}), guest = n => /^guest\b/i.test(n);
+    const owe = S.tickets.filter(t => t.for !== t.by && !(over && (guest(t.for) || guest(t.by))));
     return `<section class="box"><h2>Who's in</h2><div class="who">${P.map(p => {
       const c = COLOUR[p.status] || 0, x = planText(p, p.i === S.me);
       return `<div class="s${c}"><b>${esc(p.name)}</b><span>${esc(say(p.status) || 'No answer yet')}</span>${x ? `<span>${esc(x)}</span>` : ''}</div>`; }).join('')}</div>
