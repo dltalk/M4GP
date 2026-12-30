@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="M4GP">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@500;700;900&display=swap">
 <style>
-:root{color-scheme:light only;--r:#d40920;--b:#1356a2;--y:#f7d842;--g:#dcdcdc;--k:#000;--w:#fff}
+:root{color-scheme:light only;--r:#d40920;--b:#1356a2;--y:#f7d842;--g:#dcdcdc;--go:#00703c;--k:#000;--w:#fff}
 *{box-sizing:border-box;min-width:0}
 html{overflow-x:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{overflow-x:clip;touch-action:manipulation;margin:0;background:var(--w);color:var(--k);font:500 20px/1.4 "Fira Sans",Verdana,sans-serif}
@@ -28,6 +28,7 @@ button[disabled]{opacity:.45;cursor:default}
 .wh{padding:6px 16px 16px;font-weight:700;font-size:22px;line-height:1.35}.wh span,.wh b{display:block}.wh b{font-weight:900;font-size:26px;line-height:1.25}.wh b+span{margin-top:6px}
 .hear,.two a{color:var(--k);text-decoration:none;display:flex;align-items:center;gap:14px;padding:12px 16px;min-height:72px;font-weight:700;font-size:23px;line-height:1.2}
 .hear{background:var(--k);color:var(--w)}.hear svg{width:48px;height:48px;flex:none}
+.tix{--n:var(--y);background:var(--n);color:var(--k)}.tix.blue{--n:var(--b);color:var(--w)}.hear.buy{background:none;color:inherit;fill:currentColor}.sub{display:flex;align-items:center;color:inherit;font-weight:700;font-size:21px;min-height:52px;padding:0 16px 10px 78px;text-underline-offset:5px;text-decoration-thickness:2px}.fb{padding:8px 16px 12px}.fb .plain{font-weight:500}.heads{font-weight:700;gap:8px}
 .two{display:grid;grid-template-columns:1fr 1fr}.two>*{justify-content:center;text-align:center}.two>*+*{border-left:3px solid var(--k)}.two>:only-child{grid-column:1/3}
 .nav button{font-weight:700;font-size:22px;min-height:66px;line-height:1.15;padding:8px}
 .box{padding:20px 16px;display:grid;gap:14px}
@@ -35,14 +36,19 @@ button[disabled]{opacity:.45;cursor:default}
 .nights button{border:3px solid var(--k);background:linear-gradient(90deg,var(--c) 12px,var(--k) 12px 15px,#0000 15px);padding:8px 6px 8px 24px;text-align:left;font-weight:700;font-size:23px;line-height:1.2}
 .nights small{display:block;font-size:18px;font-weight:500}
 .nights button[aria-pressed=true]{background-color:var(--k);color:var(--w)}
-.s1{--c:var(--b);--t:#fff}.s2{--c:var(--r);--t:#fff}.s3{--c:var(--y);--t:#000}.s4{--c:var(--g);--t:#000}.s5,.s0{--c:var(--w);--t:#000}
+.s1{--c:var(--b);--t:#fff}.s2{--c:var(--go);--t:#fff}.s3{--c:var(--y);--t:#000}.s4{--c:var(--g);--t:#000}.s5{--c:var(--r);--t:#fff}.s0{--c:var(--w);--t:#000}
 .pick{display:grid;gap:8px}
-.pick button{display:flex;align-items:center;text-align:left;gap:14px;min-height:62px;border:3px solid var(--k);font-weight:700;font-size:23px;line-height:1.15;padding:0 12px 0 0}
-.pick button::before{content:"";width:50px;align-self:stretch;background:var(--c);border-right:3px solid var(--k);flex:none}
-.pick button[aria-pressed=true]{background:var(--c);color:var(--t)}
-.pick button[aria-pressed=true]::before{content:"✓";display:grid;place-content:center;font-size:30px;background:var(--w);color:var(--k)}
-.who{display:grid;gap:6px}.who>div{padding:10px 14px;background:var(--c);color:var(--t);line-height:1.3}.who .s0,.who .s5{outline:3px solid var(--k);outline-offset:-3px}
+.pick>button{display:flex;align-items:center;text-align:left;gap:14px;min-height:62px;border:3px solid var(--k);font-weight:700;font-size:23px;line-height:1.15;padding:0 12px 0 0}
+.pick>button::before{content:"";width:50px;align-self:stretch;background:var(--c);border-right:3px solid var(--k);flex:none}
+.pick>button[aria-pressed=true]{background:var(--c);color:var(--t)}
+.pick>button[aria-pressed=true]::before{content:"✓";display:grid;place-content:center;font-size:30px;background:var(--w);color:var(--k)}
+.who{display:grid;gap:6px}.who>div{padding:10px 14px;background:var(--c);color:var(--t);line-height:1.3}.who .s0{outline:3px solid var(--k);outline-offset:-3px}
 .who b{display:block;font-weight:900;font-size:25px}.who span{display:block}
+.idea{padding:10px 0;display:block}.idea b,.idea span{display:block}.idea b{font-weight:900;font-size:25px}.idea span{font-size:20px;font-weight:500;line-height:1.35}.pick .idea+.acts{margin-top:0}
+.pick .form{border:3px solid var(--k);padding:14px}.pick .err{padding:10px 14px}
+.two>:nth-child(3){grid-column:1/3;border-left:0;border-top:3px solid var(--k)}
+.said{background:var(--b);color:var(--w);padding:16px;font-weight:700}
+details summary{font-weight:700;font-size:21px;min-height:48px;display:flex;align-items:center;cursor:pointer;text-decoration:underline;text-underline-offset:5px}
 .mine{background:var(--c);color:var(--t)}
 .opts{display:flex;flex-wrap:wrap;gap:8px}
 .opts button{border:3px solid var(--k);padding:8px 14px;font-weight:700;font-size:21px;line-height:1.2}
@@ -50,7 +56,7 @@ button[disabled]{opacity:.45;cursor:default}
 .acts{display:flex;flex-wrap:wrap;gap:0 28px}.opts.col{display:grid}.opts.col button{text-align:left}
 .go{display:block;background:var(--k);color:var(--w);font-weight:900;font-size:25px;line-height:1.2;padding:14px 8px;min-height:66px;width:100%;border:3px solid var(--k);text-align:center;text-decoration:none}
 .go.alt{background:var(--w);color:var(--k)}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,6.5em),1fr));gap:8px}.owe .pair button{justify-self:stretch}
 .plain,.map{color:inherit;background:none;font-weight:700;font-size:21px;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;padding:8px 0;justify-self:start;text-align:left;min-height:48px;line-height:1.3}
 label{display:grid;gap:6px;font-weight:700}
 input,textarea{font:inherit;width:100%;border:3px solid var(--k);border-radius:0;padding:10px;background:var(--w);color:var(--k);min-height:56px}
@@ -58,7 +64,7 @@ input,textarea{font:inherit;width:100%;border:3px solid var(--k);border-radius:0
 .owe button{border:3px solid var(--k);padding:6px 14px;font-weight:700;justify-self:start}.owe button.on{background:var(--k);color:var(--w)}
 .err{background:var(--y);padding:16px;font-weight:700}.err+.go{border-width:3px 0 0}
 .row{display:grid;grid-template-columns:auto 1fr;padding:0;text-align:left;width:100%}
-.row>*{padding:12px 14px;display:block}.row .d{width:4.6em;background:var(--c);color:var(--t);border-right:3px solid var(--k);font-weight:900;font-size:21px;line-height:1.2}.row .t b{display:block;font-weight:900;font-size:25px;line-height:1.15}
+.row>*{padding:12px clamp(8px,2.8vw,14px);overflow-wrap:break-word;display:block}.row .d{width:min(4.6em,38vw);background:var(--c);color:var(--t);border-right:3px solid var(--k);font-weight:900;font-size:21px;line-height:1.2}.row .t b{display:block;font-weight:900;font-size:25px;line-height:1.15}
 .busy{pointer-events:none}.busy>*{opacity:.5}
 .busy::after{content:"One moment…";position:fixed;left:0;right:0;bottom:0;z-index:2;background:var(--k);color:var(--w);font-weight:900;font-size:25px;line-height:1.2;padding:18px 16px calc(18px + env(safe-area-inset-bottom));text-align:center}
 .month h2{background:var(--k);color:var(--w);padding:10px 14px}
@@ -82,7 +88,7 @@ input,textarea{font:inherit;width:100%;border:3px solid var(--k);border-radius:0
   const CHOICES = ['Definitely going', 'Interested', 'If calendar permits', 'Have ticket', 'Not interested'];
   // What the card calls an answer. The sheet and the script always keep "Not interested".
   const say = s => s === 'Not interested' ? "I'd rather see TFS" : s;
-  const SHORT = {'Definitely going': 'Yes', 'Have ticket': 'Ticket', 'Interested': 'Keen', 'If calendar permits': 'Maybe', 'Not interested': 'No'};
+  const SHORT = {'Definitely going': 'Going', 'Have ticket': 'Ticket', 'Interested': 'Interested', 'If calendar permits': 'Maybe', 'Not interested': 'Not going'};
   const DAYS = {Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday', Thu: 'Thursday', Fri: 'Friday', Sat: 'Saturday', Sun: 'Sunday'};
   const MONTHS = {Jan: 'January', Feb: 'February', Mar: 'March', Apr: 'April', Jun: 'June', Jul: 'July', Aug: 'August', Sep: 'September', Oct: 'October', Nov: 'November', Dec: 'December'};
   const to24 = s => { const m = /(\d+)(?::(\d\d))?\s*([ap])m/i.exec(s || ''); return m ? String(m[1] % 12 + (/p/i.test(m[3]) ? 12 : 0)).padStart(2, '0') + ':' + (m[2] || '00') : ''; };
@@ -92,7 +98,7 @@ input,textarea{font:inherit;width:100%;border:3px solid var(--k);border-radius:0
   let key, call, S, D, editing, err, last;
 
   // backend(key, action, data) returns a promise. The live page uses Google's, the demo uses a pretend one.
-  window.M4GP = (boot, backend) => { key = boot.key; call = backend; S = null; boot.gig ? go(boot.ignore ? 'skip' : 'gig', {gig: boot.gig, on: true}) : go('list'); };
+  window.M4GP = (boot, backend) => { key = boot.key; call = backend; S = null; boot.bands ? go('bands') : boot.gig ? go(boot.ignore ? 'skip' : 'gig', {gig: boot.gig, on: true}) : go('list'); };
 
   // The phone's own back button steps through the screens. Some embedded pages don't allow it, and then nothing is lost.
   const step = (how, state) => { try { history[how](state, ''); } catch {} };
@@ -100,57 +106,84 @@ input,textarea{font:inherit;width:100%;border:3px solid var(--k);border-radius:0
 
   async function go(action, data = {}, back) {
     // Noted at the tap, before waiting for an answer, because iPhones skip back past screens that were added later.
-    const view = /^(gig|list|cal)$/.test(action);
+    const view = /^(gig|list|cal|bands)$/.test(action);
     if (!back && (!S || view)) step(S ? 'pushState' : 'replaceState', view ? {m4gp: action, data} : {m4gp: 'gig', data: {gig: data.gig}});
     last = [action, data, true];
     app.classList.add('busy');
     if (!S) app.innerHTML = '<div class="box"><p>Opening the gig…</p></div>';
-    err = ''; let again = false;
+    err = ''; let again = false; if (fb.done) fb = {};
     try {
       const r = await call(key, action, data);
-      if (r.error) err = r.error; else { S = r; reset(); }
-    } catch (e) { err = 'That didn\'t go through. Check your connection and try again.'; again = true; }
+      if (r.error) err = r.error; else {
+        // Picking pres or dinner never loses an answer you are half way through.
+        const half = PLAN.test(action) && editing && D;
+        S = r; reset();
+        if (half) { D = half; D.form = D.book = ''; D.bring = 0; editing = true; }
+      }
+    } catch (e) { err = 'That didn\'t go through. Check your connection, then try again.'; again = true; }
     app.classList.remove('busy');
     draw(again);
     const note = app.querySelector(err ? '.err' : action === 'answer' ? '.mine' : 'none');
-    if (note) note.scrollIntoView({block: 'center'}); else if (action !== 'paid' && action !== 'plan') scrollTo(0, 0);
+    if (note) note.scrollIntoView({block: 'center'}); else if (PLAN.test(action)) { const p = document.getElementById('pl-' + data.kind); if (p) p.scrollIntoView({block: 'nearest'}); }
+    else if (action !== 'paid' && action !== 'plan') scrollTo(0, 0);
   }
-  const DAY = 864e5, utc = s => Date.UTC(...s.split('-').map((n, i) => n - (i === 1))), iso = t => new Date(t).toISOString().slice(0, 10);
+  const PLAN = /^(suggest|join|crawf|lock|bring|book|booked)$/, DAY = 864e5, utc = s => Date.UTC(...s.split('-').map((n, i) => n - (i === 1))), iso = t => new Date(t).toISOString().slice(0, 10);
   const mine = () => S.people.find(p => p.i === S.me);
   const id = name => S.names.indexOf(name);
   // Guest 1 is someone new each gig, so his address is asked for every time. "perGig" means the script keeps it with the gig.
   const guest = i => /^guest\b/i.test(S.names[i]), known = i => S.share.hasEmail[i] && (!guest(i) || S.share.perGig);
 
   function reset() {
-    if (S.gigs || S.cal) return;
+    if (S.bands) D = {name: ''};
+    if (S.gigs || S.cal || S.bands) return;
     const m = mine(), my = S.names[S.me];
     const bought = S.tickets.filter(t => t.by === my), got = S.tickets.find(t => t.for === my);
     D = {status: m.status, plan: m.plan, by: got ? id(got.by) : S.me, price: (bought.find(t => t.for !== my) || got || {}).price || '',
       for: new Set(m.plan === 'will' ? m.buyingFor.split(', ').filter(Boolean).map(id) : bought.map(t => id(t.for))),
       to: new Set(S.host ? S.names.map((n, i) => i).filter(i => i && known(i) && !S.share.to.includes(i)) : []), emails: {}, note: ''};
     const [kind, time, ...place] = S.gig.pre.split(', ');
-    D.kind = kind; D.time = to24(time); D.place = place.join(', '); D.gigTime = ''; D.planning = false; D.all = false;
+    D.kind = kind; D.time = to24(time); D.place = place.join(', '); D.gigTime = ''; D.planning = false; D.form = D.book = ''; D.bring = 0; D.all = false;
     editing = !m.status;
-    D.more = D.again = false; D.who = 0;
+    D.more = D.again = false; D.who = 0; D.spare = true;
   }
 
   const chip = (a, v, text, on, dis) => `<button type="button" data-a="${a}" data-v="${v}" aria-pressed="${!!on}" ${dis ? 'disabled' : ''}>${esc(text)}</button>`;
 
+  // A quiet way to say something is wrong or missing. It stays put while the card is redrawn, so half-typed words are never lost.
+  let fb = {};
+  const feedback = () => `<section class="box fb" id="fb">${fb.done ? '<p role="status">Thanks. Your feedback has been saved.</p>' : !fb.open ? '<button type="button" class="plain" data-a="fb-open">Give feedback</button>'
+    : `<label for="fbt">What isn't working, or what's missing?<textarea id="fbt" rows="3" maxlength="1000" data-f="fb">${esc(fb.text)}</textarea></label>${fb.err ? `<p class="err" role="alert">${esc(fb.err)}</p>` : ''}<div class="pair"><button type="button" class="go" data-a="fb-send">Send</button><button type="button" class="go alt" data-a="fb-close">Back</button></div>`}</section>`;
+  const showFb = focus => { const el = document.getElementById('fb'); if (el) el.outerHTML = feedback(); if (focus) document.getElementById('fbt').focus(); };
+  async function sendFb() {
+    app.classList.add('busy');
+    let r; try { r = await call(key, 'feedback', {gig: S.gig ? S.gig.slug : '', text: fb.text || ''}); } catch { r = {error: 'That didn\'t go through. Check your connection, then try again.'}; }
+    app.classList.remove('busy');
+    fb = r.ok ? {done: true} : {...fb, err: r.error};
+    showFb();
+  }
+
   function draw(retry) {
+    paint(retry);
+    if (S && S.canFeedback) app.insertAdjacentHTML('beforeend', feedback());
+  }
+  function paint(retry) {
     const e = err ? `<p class="err" role="alert">${esc(err)}</p>${retry ? '<button type="button" class="go" data-a="retry">Try again</button>' : ''}` : '';
     if (!S) { app.innerHTML = e; return; }
-    if (S.gigs) { app.innerHTML = e + list() + nav('cal'); return; }
-    if (S.cal) { app.innerHTML = e + cal() + nav('list'); return; }
-    const fresh = S.host && (!S.share.to.length || D.more), parts = fresh ? [head(), share(), nights(), pre()] : [head(), nights(), pre()];
-    if (S.host && S.share.to.length && !D.more) parts.push(e, answer(), who(), sharedLine());
-    else if (S.host) parts.push(e, S.people.length > 1 ? answer() : '', who());
-    else parts.push(e, answer(), who());
-    parts.push(nav('list', 'cal'));
+    if (S.gigs) { app.innerHTML = e + list() + nav('cal', 'bands'); return; }
+    if (S.cal) { app.innerHTML = e + cal() + nav('list', 'bands'); return; }
+    if (S.bands) { app.innerHTML = e + bands() + nav('list', 'cal'); return; }
+    if (S.gig.off) { app.innerHTML = e + head() + '<section class="box"><h2>Cancelled</h2><p>If you have a ticket, the seller will email you about a refund.</p></section>' + who() + nav('list', 'cal', 'bands'); fit(); return; }
+    const old = S.gig.plans ? '' : pre(), next = S.gig.plans ? plans() : '';
+    const fresh = S.host && (!S.share.to.length || D.more), parts = fresh ? [head(), share(), nights(), old] : [head(), nights(), old];
+    if (S.host && S.share.to.length && !D.more) parts.push(e, answer(), next, who(), sharedLine());
+    else if (S.host) parts.push(e, S.people.length > 1 ? answer() : '', next, who());
+    else parts.push(e, answer(), next, who());
+    parts.push(nav('list', 'cal', 'bands'));
     app.innerHTML = parts.join('');
     fit();
   }
 
-  const nav = (...to) => `<nav class="nav two">${to.map(a => `<button type="button" data-a="${a}">${a === 'cal' ? 'Calendar' : S.host ? 'All gigs' : 'My gigs'}</button>`).join('')}</nav>`;
+  const nav = (...to) => `<nav class="nav two">${to.filter(a => a !== 'bands' || S.canBand).map(a => `<button type="button" data-a="${a}">${a === 'cal' ? 'Calendar' : a === 'bands' ? S.host ? 'Add a band' : 'Suggest a band' : S.host ? 'All gigs' : 'My gigs'}</button>`).join('')}</nav>`;
 
   // Shrinks big type only as far as needed, whatever text size the phone is set to.
   function fit() {
@@ -166,14 +199,29 @@ input,textarea{font:inherit;width:100%;border:3px solid var(--k);border-radius:0
     const listen = g.artists.map(a => link(a.spotify, `<svg viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="23" fill="#fff"/><path d="M17 12.5v21L35 23z"/></svg>${g.artists.length > 1 ? 'Listen to ' + esc(a.name) : 'Listen on Spotify'}`, 'hear')).join('');
     const more = g.artists.map(a => link(a.setlist, g.artists.length > 1 ? esc(a.name) + ' setlist' : /\/setlist\//.test(a.setlist) ? 'Last setlist' : 'Setlists')).join('') + link(g.url, 'Gig info');
     return `<header class="top c${g.cover}"><div class="art"><div class="disc" aria-hidden="true"><i></i></div></div>
-      <h1 class="nm">${esc(g.band)}</h1><div class="wh">${f.dates.map(x => `<b>${esc(long(x))}</b>`).join('')}${f.rest.map(x => `<span>${esc(x)}</span>`).join('')}${g.time ? '' : '<span>Time to be confirmed</span>'}<span>${esc(g.notes)}</span></div></header>${listen}${more ? `<nav class="two">${more}</nav>` : ''}`;
+      <h1 class="nm">${esc(g.band)}</h1><div class="wh">${f.dates.map(x => `<b>${esc(long(x))}</b>`).join('')}${g.moved ? `<span>Moved from ${esc(g.moved)}</span>` : ''}${f.rest.map(x => `<span>${esc(x)}</span>`).join('')}${g.time ? '' : '<span>Time to be confirmed</span>'}<span>${esc(g.notes)}</span></div></header>${tickets()}${listen}${more ? `<nav class="two">${more}</nav>` : ''}`;
   }
+  // Which gigs he has gone off to buy for, so the card can ask how it went when he's back. Kept on the phone, because iPhones can reload the page.
+  let tried = {}; try { tried = JSON.parse(localStorage.m4gpTried || '{}'); } catch {}
+  const went = (slug, on) => { tried[slug] = on ? 1 : undefined; try { localStorage.m4gpTried = JSON.stringify(tried); } catch {} };
+  function tickets() {
+    const g = S.gig, t = g.ticket, my = S.names[S.me];
+    if (S.tickets.some(x => x.for === my) || (mine().status === 'Not interested' && !editing)) return '';
+    const spare = (g.spare || []).filter(n => n !== my), buying = S.people.filter(p => p.i !== S.me && p.plan === 'will' && p.buyingFor.split(', ').includes(my)).map(p => p.name);
+    const tell = [spare.length && `${and(spare)} ${spare.length > 1 ? 'have spare tickets' : 'has a spare ticket'}. Ask first.`, buying.length && `${and(buying)} ${buying.length > 1 ? 'say they' : 'says he'}'ll buy yours. Check before you buy.`, t && t.said != null && `${t.said === S.me ? 'You' : S.names[t.said]} ${t.said === S.me ? 'say' : 'says'} it's sold out.`].filter(Boolean);
+    const note = !g.off && tell.length ? `<div class="box heads">${tell.map(x => `<p>${esc(x)}</p>`).join('')}</div>` : '';
+    if (!t) return note;
+    const ask = t.buy && tried[g.slug] ? `<section class="box how"><h2>Did you get a ticket?</h2><button type="button" class="go" data-a="got">Yes, I have a ticket</button><button type="button" class="go alt" data-a="soldout">No, it's sold out</button><button type="button" class="plain" data-a="nottried">Not yet</button></section>` : '';
+    return note + `<div class="tix${g.cover === 2 ? ' blue' : ''}">${link(t.url, TICKET + esc(t.text), t.buy ? 'hear buy went' : 'hear buy')}
+      ${t.buy && t.tixel ? link(t.tixel, 'Sold out? Try Tixel', 'sub') : t.check ? link(t.check, 'See the ticket page anyway', 'sub') : ''}</div>${ask}`;
+  }
+  const TICKET = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M3 12h42v8a4 4 0 0 0 0 8v8H3v-8a4 4 0 0 0 0-8z"/><path d="M31 15v4m0 3v4m0 3v4" style="stroke:var(--n);stroke-width:3"/></svg>';
   const link = (url, text, cls = '') => /^https:/.test(url) ? `<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener">${text}</a>` : '';
 
   function nights() {
     const N = S.nights, me = S.names[S.me];
     if (N.length < 2) return '';
-    return `<section class="box"><h2>${N.length} nights</h2>${S.people.length > 1 ? '<p>Tap a night to answer for it.</p>' : ''}<div class="nights">
+    return `<section class="box"><h2>${N.length} nights</h2>${S.people.length > 1 ? '<p>Pick a night to answer for it.</p>' : ''}<div class="nights">
       ${N.map(n => { const my = n.status[me], going = S.names.filter(p => /^(Have ticket|Definitely going)$/.test(n.status[p])).length;
         return `<button type="button" class="s${COLOUR[my] || 0}" data-a="gig" data-v="${esc(n.slug)}" aria-pressed="${n.slug === S.gig.slug}">${esc(n.day)}${my ? `<small>You: ${SHORT[my]}</small>` : ''}${going ? `<small>${going} going</small>` : ''}${n.gone ? '<small>Sold out</small>' : ''}</button>`; }).join('')}</div></section>`;
   }
@@ -192,6 +240,55 @@ input,textarea{font:inherit;width:100%;border:3px solid var(--k);border-radius:0
       ${S.host ? '<button type="button" class="plain" data-a="plan-open">Change</button>' : ''}</div></section>`;
   }
 
+  // Pres and dinner are separate. Tap the one you're in for, suggest something else, or go and see Crawf.
+  function plans() {
+    const m = mine(), P = S.gig.plans, NAME = {pres: 'Pres', dinner: 'Dinner'}, kinds = Object.keys(NAME);
+    const out = m.status === 'Not interested' && !editing;
+    if (out && !kinds.some(k => P[k].ideas.length)) return '';
+    const you = (list, extra = {}) => and([...list].sort((a, b) => (b === S.me) - (a === S.me)).map(i => (i === S.me ? 'You' : S.names[i]) + (extra[i] ? ' +' + extra[i] : '')));
+    const by = i => i === S.me ? 'you' : S.names[i], link2 = (a, k, x, text, v = x.id) => `<button type="button" class="plain" data-a="${a}" data-k="${k}" data-v="${v}">${text}</button>`;
+    // One place: who's in, how many seats, who is booking it.
+    const place = (k, x) => {
+      const p = P[k], b = x.book, isIn = x.yes.includes(S.me), run = b && (b.by === S.me || S.host), free = !p.ideas.some(i => i.book);
+      if (D.book === k + x.id) return `<div class="box form"><h2>${b && b.n ? 'Change the booking' : "It's booked"}</h2><p>${esc(x.place)}</p>
+        <label for="btime">Time<input id="btime" type="time" data-f="btime" value="${esc(D.btime)}"></label>
+        <label for="bnum">How many<input id="bnum" inputmode="numeric" maxlength="2" data-f="bnum" value="${esc(D.bnum)}"></label>
+        <div class="pair"><button type="button" class="go" data-a="booked" data-k="${k}" data-v="${x.id}">Save</button><button type="button" class="go alt" data-a="bookform" data-v="">Back</button></div>
+        ${link2('unbook', k, x, b && b.n ? 'The booking is cancelled' : b && b.by !== S.me ? 'Let someone else book it' : "I can't book it")}</div>`;
+      const off = b && b.n && b.n !== x.count;
+      return `<button type="button" class="s1" data-a="join" data-k="${k}" data-v="${x.id}" aria-pressed="${isIn}"><span class="idea"><b>${esc(x.place)}</b><span>${esc(x.time)}</span>${x.far ? `<span>${esc(x.far)}</span>` : ''}<span>${x.yes.length ? `${x.count} in: ${esc(you(x.yes, x.extra))}` : 'Nobody yet'}</span>${b ? `<span>${b.n ? `Booked for ${b.n} by ${esc(by(b.by))}` : `${b.by === S.me ? "You're" : esc(S.names[b.by]) + ' is'} booking it`}</span>` : ''}</span></button>
+        ${off && run ? `<p class="err">Booked for ${b.n}, but ${x.count} ${x.count === 1 ? 'is' : 'are'} in now.</p>` : ''}
+        ${b && b.by === S.me ? `<div><button type="button" class="go" data-a="bookform" data-k="${k}" data-v="${x.id}">${b.n ? 'Change the booking' : "It's booked"}</button></div>` : ''}
+        ${D.bring === x.id ? `<div class="opts" role="group" aria-label="Bringing">${[0, 1, 2, 3].map(n => `<button type="button" data-a="bring" data-k="${k}" data-v="${x.id}" data-n="${n}" aria-pressed="${((x.extra || {})[S.me] || 0) === n}">${n ? '+' + n : 'Just me'}</button>`).join('')}</div>` : ''}
+        <div class="acts">${link('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(x.place + ', ' + (x.at || 'Melbourne')), 'Map', 'map')}
+        ${isIn && free ? link2('book', k, x, "I'll book it") : ''}${isIn && D.bring !== x.id ? link2('bringing', k, x, 'Bringing someone?') : ''}${b && run && b.by !== S.me ? link2('bookform', k, x, b.n ? 'Change the booking' : "It's booked") : ''}${S.host && !b ? link2('lock', k, x, p.final ? 'Unlock' : 'Lock it in') : ''}</div>`;
+    };
+    const form = k => { const l = P[k].ideas.find(x => x.id === P[k].lead);
+      return `<section class="box" id="pl-${k}"><h2>${l ? 'Another place or time' : 'Suggest ' + k}</h2>
+        <label for="iplace">Place<input id="iplace" data-f="iplace" maxlength="80" value="${esc(D.iplace)}" autocomplete="off" placeholder="Pub or restaurant, suburb"></label>
+        <label for="itime">Time<input id="itime" type="time" data-f="itime" value="${esc(D.itime)}"></label>
+        ${S.host && !S.gig.time ? `<label for="gtime">Gig time, if you know it<input id="gtime" type="time" data-f="gigTime" value="${esc(D.gigTime)}"></label>` : ''}
+        <div class="pair"><button type="button" class="go" data-a="suggest">Suggest</button><button type="button" class="go alt" data-a="form" data-v="">Back</button></div></section>`; };
+    return kinds.map(k => {
+      const p = P[k];
+      if (D.form === k) return form(k);
+      if (!p.ideas.length) return '';
+      return `<section class="box" id="pl-${k}"><h2>${NAME[k]}${p.final ? p.ideas.some(x => x.book && x.book.n) ? ': booked' : ': locked in' : ''}</h2>${out ? `<p>No gig for you, but you can still come to ${k}.</p>` : p.final || p.ideas.length < 2 ? '' : '<p>Pick the one that suits you.</p>'}<div class="pick">
+        ${p.ideas.map(x => place(k, x)).join('')}
+        ${out ? '' : `<button type="button" class="s4" data-a="crawf" data-k="${k}" aria-pressed="${p.crawf.includes(S.me)}"><span class="idea">I'd rather hang out with Crawf${p.crawf.length ? `<span>${esc(you(p.crawf))}</span>` : ''}</span></button>`}</div>
+        ${p.final || out ? '' : `<button type="button" class="plain" data-a="form" data-v="${k}">Suggest another place or time</button>`}</section>`;
+    }).join('') + (D.form || out ? '' : (left => left.length ? `<section class="box">${left.length > 1 ? '<h2>Pres and dinner</h2>' : ''}<div class="${left.length > 1 ? 'pair' : ''}">${left.map(k => `<button type="button" class="go alt" data-a="form" data-v="${k}">Suggest ${k}</button>`).join('')}</div></section>` : '')(kinds.filter(k => !P[k].ideas.length)));
+  }
+
+  function bands() {
+    const tag = {Added: 'On the list', 'No thanks': 'Not this time'};
+    return `${S.said ? `<p class="said" role="status">${esc(S.said)}</p>` : ''}<section class="box"><h2>${S.host ? 'Add a band' : 'Suggest a band'}</h2><p>${S.host ? 'Add a band and M4GP watches for their Melbourne gigs.' : `If ${esc(S.names[0])} says yes, M4GP watches for their Melbourne gigs.`}</p>
+      <label for="band">Band<input id="band" data-f="name" maxlength="60" value="${esc(D.name)}" autocomplete="off"></label><button type="button" class="go" data-a="band-add">${S.host ? 'Add' : 'Suggest'}</button></section>
+      ${S.waiting.length ? `<section class="box"><h2>${S.host ? 'Yes or no?' : 'Waiting for ' + esc(S.names[0])}</h2>${S.waiting.map(b => S.host ? `<div class="owe"><p><b>${esc(b.name)}</b><br>${esc(b.by)} suggested it</p><div class="pair"><button type="button" data-a="band-yes" data-v="${esc(b.name)}">Yes</button><button type="button" data-a="band-no" data-v="${esc(b.name)}">No thanks</button></div></div>` : `<p>${esc(b.name)}</p>`).join('')}</section>` : ''}
+      ${S.mine.length ? `<section class="box"><h2>Your suggestions</h2>${S.mine.map(b => `<p><b>${esc(b.name)}</b>: ${tag[b.status]}</p>`).join('')}</section>` : ''}
+      ${S.bands.length ? `<section class="box"><details><summary>See all ${S.bands.length} bands</summary><p>${S.bands.map(esc).join('<br>')}</p></details></section>` : ''}`;
+  }
+
   function share() {
     const s = S.share, left = S.names.map((n, i) => i).filter(i => i && !s.to.includes(i));
     const need = left.filter(i => D.to.has(i) && !known(i));
@@ -202,7 +299,7 @@ input,textarea{font:inherit;width:100%;border:3px solid var(--k);border-radius:0
       ${need.map(i => `<label for="em${i}">Email for ${esc(S.names[i])} (${guest(i) ? 'just for this gig' : 'saved for next time'})<input id="em${i}" type="email" data-f="em" data-v="${i}" value="${esc(D.emails[i])}" autocomplete="off"></label>`).join('')}
       <label for="note">Add a message (optional)<textarea id="note" rows="2" maxlength="300" data-f="note">${esc(D.note)}</textarea></label>
       <div class="pair"><button type="button" class="go" data-a="share" ${to.length ? '' : 'disabled'}>Share</button>
-      <button type="button" class="go alt" data-a="${D.more ? 'less' : 'skip'}">${D.more ? 'Cancel' : 'Ignore'}</button></div>
+      <button type="button" class="go alt" data-a="${D.more ? 'less' : 'skip'}">${D.more ? 'Back' : 'Ignore'}</button></div>
       <p>${to.length ? 'Share emails ' + esc(and(to)) + '.' : 'Pick at least one friend to share it.'}</p></section>`;
   }
   const sharedLine = () => `<div class="box"><p>Shared with ${esc(and(S.share.to.map(i => S.names[i])))}.</p>
@@ -217,6 +314,7 @@ input,textarea{font:inherit;width:100%;border:3px solid var(--k);border-radius:0
       const m = mine();
       return `<section class="box mine s${COLOUR[m.status]}"><h2>You: ${esc(say(m.status))}</h2>${planText(m, true) ? `<p>${esc(planText(m, true))}</p>` : ''}
         ${!S.host && COLOUR[m.status] < 3 ? link(gcal(), `Add ${S.nights.length > 1 ? esc(S.gig.day) : ''} to Google Calendar`, 'go') : ''}
+        ${m.status === 'Definitely going' && !S.tickets.some(t => t.for === m.name) ? '<button type="button" class="go alt" data-a="got">I have a ticket</button>' : ''}
         <button type="button" class="plain" data-a="edit">Change my answer</button></section>`;
     }
     const others = S.people.filter(p => p.i !== S.me), my = S.names[S.me];
@@ -230,6 +328,7 @@ input,textarea{font:inherit;width:100%;border:3px solid var(--k);border-radius:0
       t = `<h2>What about tickets?</h2><div class="opts col">${chip('plan', 'own', 'I\'ll get my own', D.plan === 'own')}${others.length ? chip('plan', 'will', 'I can buy for others too', D.plan === 'will') + chip('plan', 'need', 'Can someone get mine?', D.plan === 'need') : ''}</div>`;
       if (D.plan === 'will') t += `<h2>Who for?</h2><div class="opts">${others.map(p => chip('for', p.i, taken(p.i) ? p.name + ' has one' : p.name, D.for.has(p.i) && !taken(p.i), taken(p.i))).join('')}</div>`;
     }
+    if (D.status === 'Not interested' && (S.tickets.some(x => x.for === my) || (S.gig.spare || []).includes(my))) t = `<div class="opts">${chip('spare', '', 'My ticket is spare', D.spare)}</div>`;
     return `<section class="box"><h2>${esc(my)}, are you in${S.nights.length > 1 ? ' for ' + esc(S.gig.day).replace(/ /g, '&nbsp;') : ''}?</h2>
       <div class="pick">${CHOICES.map(s => `<button type="button" class="s${COLOUR[s]}" data-a="status" data-v="${s}" aria-pressed="${D.status === s}">${esc(say(s))}</button>`).join('')}</div>
       ${t}${D.status && S.nights.length > 1 ? `<div class="opts">${chip('all', '', `Same for all ${S.nights.length} nights`, D.all)}</div>` : ''}${D.status ? '<button type="button" class="go" data-a="answer">Save my answer</button>' : ''}</section>`;
@@ -249,9 +348,10 @@ input,textarea{font:inherit;width:100%;border:3px solid var(--k);border-radius:0
     if (extra.length) return `Bought for ${and(extra)}`;
     if (got && got.by !== p.name) return `${got.by} bought ${me ? 'yours' : 'it'}`;
     if (p.status === 'Not interested' || p.status === 'Have ticket') return '';
-    if (p.plan === 'own') return me ? 'Getting your own ticket' : 'Getting his own ticket';
+    if (p.plan === 'own') return (p.status === 'Definitely going' ? 'No ticket yet, getting ' : 'Getting ') + (me ? 'your' : 'his') + ' own' + (p.status === 'Definitely going' ? '' : ' ticket');
     if (p.plan === 'need') return me ? 'You need someone to buy your ticket' : 'Needs a ticket';
     if (p.plan === 'will') return p.buyingFor ? `Will buy for ${and(p.buyingFor.split(', '))}` : 'Can buy for others';
+    if (p.status === 'Definitely going' && !got) return 'No ticket yet';
     return '';
   }
 
@@ -260,10 +360,10 @@ input,textarea{font:inherit;width:100%;border:3px solid var(--k);border-radius:0
     if (P.length < 2) return '';
     // A guest's money counts as settled once the gig is over, the same as on the sheet.
     const over = S.gig.date < new Date().toLocaleDateString('en-CA', {timeZone: 'Australia/Melbourne'}), guest = n => /^guest\b/i.test(n);
-    const owe = S.tickets.filter(t => t.for !== t.by && !(over && (guest(t.for) || guest(t.by))));
+    const owe = S.tickets.filter(t => !t.hide && t.for !== t.by && !(over && (guest(t.for) || guest(t.by))));
     return `<section class="box"><h2>Who's in</h2><div class="who">${P.map(p => {
       const c = COLOUR[p.status] || 0, x = planText(p, p.i === S.me);
-      return `<div class="s${c}"><b>${esc(p.name)}</b><span>${esc(say(p.status) || 'No answer yet')}</span>${x ? `<span>${esc(x)}</span>` : ''}</div>`; }).join('')}</div>
+      return `<div class="s${c}"><b>${esc(p.name)}${p.i === S.me ? ' (you)' : ''}</b><span>${esc(say(p.status) || 'No answer yet')}</span>${x ? `<span>${esc(x)}</span>` : ''}</div>`; }).join('')}</div>
       ${owe.length ? '<h2>Who owes what</h2>' + owe.map(t => {
         const amt = t.price === '' ? 'for a ticket' : money(t.price), paid = t.paid === 'Yes';
         const line = paid ? `${t.for === my ? 'You' : t.for} paid ${t.by === my ? 'you' : t.by} ${amt}` : `${t.for === my ? 'You owe' : t.for + ' owes'} ${t.by === my ? 'you' : t.by} ${amt}`;
@@ -271,16 +371,16 @@ input,textarea{font:inherit;width:100%;border:3px solid var(--k);border-radius:0
   }
 
   function list() {
-    const tag = g => say(g.status) || (S.host ? (g.shared ? 'Shared, waiting for you' : g.skipped ? 'Ignored' : 'Not shared') : 'Waiting for your answer');
-    return `<div class="box"><h2>${S.host ? 'Upcoming gigs' : 'Gigs shared with you'}</h2>${S.gigs.length ? '' : '<p>Nothing yet.</p>'}</div>` +
-      S.gigs.map(g => `<button type="button" class="row" data-a="gig" data-v="${esc(g.slug)}"><span class="d s${COLOUR[g.status] || 0}">${esc(g.day)}${g.nights > 1 ? `<br>${g.nights} nights` : ''}</span><span class="t"><b>${esc(g.band)}</b>${esc(g.venue)}<br>${esc(tag(g))}</span></button>`).join('');
+    const tag = g => g.off ? 'Cancelled' : say(g.status) || (S.host ? (g.shared ? 'Shared, waiting for you' : g.skipped ? 'Ignored' : 'Not shared') : 'Waiting for your answer');
+    return `<div class="box"><h2>${S.host ? 'All gigs' : 'My gigs'}</h2>${S.gigs.length ? '' : `<p>Nothing yet. ${S.host ? 'New gigs appear here.' : 'Gigs appear here when ' + esc(S.names[0]) + ' shares them.'}</p>`}</div>` +
+      S.gigs.map(g => `<button type="button" class="row" data-a="gig" data-v="${esc(g.slug)}"><span class="d s${COLOUR[g.status] || 0}">${esc(g.day)}${g.nights > 1 ? `<br>${g.nights} nights` : ''}</span><span class="t"><b>${esc(g.band)}</b>${esc(g.venue)}<br>${esc(tag(g))}${(g.ask || []).map(x => `<br><strong>${esc(x)}</strong>`).join('')}</span></button>`).join('');
   }
 
   function cal() {
     const from = utc(S.from), to = utc(S.to), on = {};
     S.cal.forEach(g => (on[g.date] = on[g.date] || []).push(g));
     const nice = (t, o) => new Date(t).toLocaleDateString('en-AU', {timeZone: 'UTC', ...o});
-    let h = `<section class="box"><h2>Next 3 months</h2><div class="key"><span><i class="s2"></i>Got tickets</span><span><i class="s1"></i>Going</span><span><i class="s3"></i>Deciding</span></div>
+    let h = `<section class="box"><h2>Next 3 months</h2><div class="key"><span><i class="s2"></i>Have ticket</span><span><i class="s1"></i>Definitely going</span><span><i class="s3"></i>Deciding</span></div>
       ${S.cal.length ? '' : `<p>Nothing yet. Gigs appear here once ${S.host ? 'you share them' : esc(S.names[0]) + ' shares them'}.</p>`}</section>`;
     for (let first = utc(S.from.slice(0, 8) + '01'); first <= to;) {
       const d = new Date(first), next = Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1), lead = t => (new Date(t).getUTCDay() + 6) % 7;
@@ -294,7 +394,7 @@ input,textarea{font:inherit;width:100%;border:3px solid var(--k);border-radius:0
       const mine = S.cal.filter(g => utc(g.date) >= first && utc(g.date) < next);
       h += `<section class="month"><h2>${nice(first, {month: 'long', year: 'numeric'})}</h2><div class="days">${['M', 'T', 'W', 'T', 'F', 'S', 'S'].map(x => `<span class="wd" aria-hidden="true">${x}</span>`).join('')}${cells}</div>
         <div class="list">${mine.map(g => { const [wd, n] = g.day.split(' '), T = g.open ? 'button' : 'div';
-          return `<${T} ${g.open ? 'type="button" data-a="gig"' : ''} class="row" data-v="${esc(g.slug)}" data-day="${g.date}"><span class="d s${COLOUR[g.status]}">${esc(wd + ' ' + n)}</span><span class="t"><b>${esc(g.band)}</b>${esc(g.venue)}${g.time ? '<br>' + esc(g.time) : ''}</span></${T}>`; }).join('')}</div></section>`;
+          return `<${T} ${g.open ? 'type="button" data-a="gig"' : ''} class="row" data-v="${esc(g.slug)}" data-day="${g.date}"><span class="d s${COLOUR[g.status]}">${esc(wd + ' ' + n)}</span><span class="t"><b>${esc(g.band)}</b>${esc(g.venue)}${g.time ? '<br>' + esc(g.time) : ''}<br>${/going|ticket/.test(g.status) ? g.status : 'Deciding'}</span></${T}>`; }).join('')}</div></section>`;
       first = next;
     }
     return h;
@@ -306,7 +406,37 @@ input,textarea{font:inherit;width:100%;border:3px solid var(--k);border-radius:0
     if (!b || app.classList.contains('busy')) return;
     const a = b.dataset.a, v = b.dataset.v, gig = S && S.gig && S.gig.slug;
     if (a === 'retry') return go(...last);
-    if (a === 'list' || a === 'cal') return go(a);
+    if (a === 'fb-send') return sendFb();
+    if (a === 'fb-open' || a === 'fb-close') { fb = {...fb, open: a === 'fb-open', err: ''}; return showFb(fb.open); }
+    if (a === 'list' || a === 'cal' || a === 'bands') return go(a);
+    if (a === 'band-add') return go(a, {name: D.name});
+    if (a === 'band-yes' || a === 'band-no') return go('band-answer', {name: v, on: a === 'band-yes'});
+    if (a === 'join' || a === 'crawf') return go(a, {gig, kind: b.dataset.k, id: v, on: b.getAttribute('aria-pressed') !== 'true'});
+    if (a === 'lock') return go(a, {gig, kind: b.dataset.k, id: v, on: !S.gig.plans[b.dataset.k].final});
+    if (a === 'book' || a === 'unbook') return go('book', {gig, kind: b.dataset.k, id: v, on: a === 'book'});
+    if (a === 'bring') return go(a, {gig, kind: b.dataset.k, id: v, n: b.dataset.n});
+    if (a === 'booked') return go(a, {gig, kind: b.dataset.k, id: v, time: to12(D.btime), n: D.bnum});
+    if (a === 'bringing') D.bring = +v;
+    if (a === 'bookform') {
+      const x = v && S.gig.plans[b.dataset.k].ideas.find(i => i.id === +v);
+      D.book = v ? b.dataset.k + v : ''; if (x) { D.btime = to24(x.time); D.bnum = x.count; }
+      err = ''; draw();
+      if (v) document.getElementById('btime').focus();
+      return;
+    }
+    if (a === 'soldout') { went(gig, false); return go(a, {gig, on: true}); }
+    if (a === 'nottried') went(gig, false);
+    if (a === 'spare') D.spare = !D.spare;
+    if (a === 'got') {
+      went(gig, false); editing = true; D.status = 'Have ticket'; D.by = S.me; }
+    if (a === 'suggest') return go(a, {gig, kind: D.form, place: D.iplace, time: to12(D.itime), gigTime: to12(D.gigTime)});
+    if (a === 'form') {
+      const p = v && S.gig.plans[v], l = p && p.ideas.find(x => x.id === p.lead);
+      D.form = v; D.iplace = l ? l.place : ''; D.itime = l ? to24(l.time) : v === 'dinner' ? '18:30' : '17:00'; // the usual times
+      err = ''; draw();
+      if (v) document.getElementById('iplace').focus();
+      return;
+    }
     if (a === 'day') {
       const rows = app.querySelectorAll(`[data-day="${v}"]`);
       return rows.length === 1 && rows[0].dataset.a ? go('gig', {gig: rows[0].dataset.v}) : rows[0].scrollIntoView({block: 'center'});
@@ -322,7 +452,7 @@ input,textarea{font:inherit;width:100%;border:3px solid var(--k);border-radius:0
     if (a === 'resend') return go('share', {gig, to: [D.who], emails: D.emails, again: true});
     if (a === 'again') D.again = true;
     if (a === 'who') D.who = +v;
-    if (a === 'answer') return go('answer', {gig, status: D.status, plan: D.plan, for: [...D.for], by: D.by, all: D.all, price: String(D.price).replace(/[$\s,]/g, '')});
+    if (a === 'answer') return go('answer', {gig, status: D.status, plan: D.plan, for: [...D.for], by: D.by, all: D.all, spare: D.spare, price: String(D.price).replace(/[$\s,]/g, '')});
     if (a === 'plan-save') return go('plan', {gig, kind: D.kind, time: to12(D.time), place: D.place, gigTime: to12(D.gigTime)});
     if (a === 'plan-open' || a === 'plan-close') D.planning = a === 'plan-open';
     if (a === 'kind') D.kind = D.kind === v ? '' : v;
@@ -338,10 +468,21 @@ input,textarea{font:inherit;width:100%;border:3px solid var(--k);border-radius:0
     draw();
     const again = app.querySelector(`[data-a="${a}"][data-v="${v}"]`);
     if (again) again.focus({preventScroll: true});
+    if (a === 'got') app.querySelector('[data-a=answer]').scrollIntoView({block: 'end'});
+  });
+  // The link itself still opens. The card behind it changes to ask how it went.
+  app.addEventListener('click', ev => { if (ev.target.closest('.went')) { went(S.gig.slug, true); setTimeout(draw, 300); } });
+  // Coming back to a card that was left open brings it up to date, unless he's part way through something.
+  let fresh = Date.now();
+  document.addEventListener('visibilitychange', async () => {
+    if (document.hidden || !S || !S.gig || editing || D.form || D.book || D.more || D.again || D.note || fb.open || app.classList.contains('busy') || Date.now() - fresh < 60000) return;
+    fresh = Date.now();
+    const was = S, r = await call(key, 'gig', {gig: S.gig.slug}).catch(() => null);
+    if (r && !r.error && S === was && !editing && !D.form && !D.book) { S = r; reset(); draw(); }
   });
   app.addEventListener('input', ev => {
     const f = ev.target.dataset.f;
-    if (f === 'em') D.emails[ev.target.dataset.v] = ev.target.value; else if (f) D[f] = ev.target.value;
+    if (f === 'fb') fb.text = ev.target.value; else if (f === 'em') D.emails[ev.target.dataset.v] = ev.target.value; else if (f) D[f] = ev.target.value;
   });
 }
 </script>
