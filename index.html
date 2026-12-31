@@ -130,6 +130,8 @@ input,textarea{font:inherit;width:100%;border:3px solid var(--k);border-radius:0
     else if (/invite$/.test(action)) { const g = document.getElementById('guests'); if (g) g.scrollIntoView({block: 'center'}); }
     else if (!/^(paid|plan|unpay)$/.test(action)) scrollTo(0, 0);
   }
+  // A date never splits: "20 Feb" stays together, and where the day sits above it, it is "Sat" then "20 Feb".
+  const date = s => esc(s).replace(/(\d) (?=(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec))/g, '$1&nbsp;'), stack = s => date(s).replace(' ', '<br>');
   const PLAN = /^(suggest|join|crawf|lock|bring|book|booked)$/, DAY = 864e5, utc = s => Date.UTC(...s.split('-').map((n, i) => n - (i === 1))), iso = t => new Date(t).toISOString().slice(0, 10);
   const mine = () => S.people.find(p => p.i === S.me);
   const id = name => S.names.indexOf(name);
@@ -172,7 +174,7 @@ input,textarea{font:inherit;width:100%;border:3px solid var(--k);border-radius:0
     const list = S.gig.comments, m = mine(), show = list && (cm.all ? list : list.slice(-5));
     if (!list || (S.host && S.people.length < 2) || (!list.length && m && m.status === 'Not interested')) return '';
     return `<section class="box cm" id="cm">${list.length || cm.open ? '<h2>Comments</h2>' : ''}${show.length < list.length ? `<button type="button" class="plain" data-a="cm-all">Show all ${list.length} comments</button>` : ''}
-      ${show.map(c => `<div><b>${esc(c.mine ? 'You' : c.by)}</b><p>${esc(c.text)}</p><div class="acts"><small>${esc(c.on)}${c.night ? ', for ' + esc(c.night) : ''}</small>${c.mine ? `<button type="button" class="plain" data-a="cm-gone" data-v="${c.row}">Remove</button>` : ''}</div></div>`).join('')}
+      ${show.map(c => `<div><b>${esc(c.mine ? 'You' : c.by)}</b><p>${esc(c.text)}</p><div class="acts"><small>${date(c.on)}${c.night ? ', for ' + date(c.night) : ''}</small>${c.mine ? `<button type="button" class="plain" data-a="cm-gone" data-v="${c.row}">Remove</button>` : ''}</div></div>`).join('')}
       ${cm.err && !cm.open ? `<p class="err" role="alert">${esc(cm.err)}</p>` : ''}${!cm.open ? '<button type="button" class="plain" data-a="cm-open">Add a comment</button>'
         : `<label for="cmt">Your comment<textarea id="cmt" rows="2" maxlength="300" data-f="cm">${esc(cm.text)}</textarea></label><p>Everyone invited to this gig can see it. No email is sent.</p>${cm.err ? `<p class="err" role="alert">${esc(cm.err)}</p>` : ''}<div class="pair"><button type="button" class="go" data-a="cm-send">Add</button><button type="button" class="go alt" data-a="cm-close">Back</button></div>`}</section>`;
   };
@@ -225,7 +227,7 @@ input,textarea{font:inherit;width:100%;border:3px solid var(--k);border-radius:0
     const listen = g.artists.map(a => link(a.spotify, `<svg viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="23" fill="#fff"/><path d="M17 12.5v21L35 23z"/></svg>${g.artists.length > 1 ? 'Listen to ' + esc(a.name) : 'Listen on Spotify'}`, 'hear')).join('');
     const more = g.artists.map(a => link(a.setlist, g.artists.length > 1 ? esc(a.name) + ' setlist' : /\/setlist\//.test(a.setlist) ? 'Last setlist' : 'Setlists')).join('') + link(g.url, 'Gig info');
     return `<header class="top c${g.cover}"><div class="art"><div class="disc" aria-hidden="true"><i></i></div></div>
-      <h1 class="nm">${esc(g.band)}</h1><div class="wh">${f.dates.map(x => `<b>${esc(long(x))}</b>`).join('')}${g.moved ? `<span>Moved from ${esc(g.moved)}</span>` : ''}${f.rest.map(x => `<span>${esc(x)}</span>`).join('')}${g.time ? '' : '<span>Time to be confirmed</span>'}<span>${esc(g.notes)}</span></div></header>${tickets()}${listen}${more ? `<nav class="two">${more}</nav>` : ''}`;
+      <h1 class="nm">${esc(g.band)}</h1><div class="wh">${f.dates.map(x => `<b>${date(long(x))}</b>`).join('')}${g.moved ? `<span>Moved from ${date(g.moved)}</span>` : ''}${f.rest.map(x => `<span>${date(x)}</span>`).join('')}${g.time ? '' : '<span>Time to be confirmed</span>'}<span>${esc(g.notes)}</span></div></header>${tickets()}${listen}${more ? `<nav class="two">${more}</nav>` : ''}`;
   }
   // Which gigs he has gone off to buy for, so the card can ask how it went when he's back. Kept on the phone, because iPhones can reload the page.
   let tried = {}; try { tried = JSON.parse(localStorage.m4gpTried || '{}'); } catch {}
@@ -249,7 +251,7 @@ input,textarea{font:inherit;width:100%;border:3px solid var(--k);border-radius:0
     if (N.length < 2) return '';
     return `<section class="box"><h2>${N.length} nights</h2>${S.people.length > 1 ? '<p>Pick a night to answer for it.</p>' : ''}<div class="nights">
       ${N.map(n => { const my = n.status[me], going = S.names.filter(p => /^(Have ticket|Definitely going)$/.test(n.status[p])).length;
-        return `<button type="button" class="s${COLOUR[my] || 0}" data-a="gig" data-v="${esc(n.slug)}" aria-pressed="${n.slug === S.gig.slug}">${esc(n.day)}${my ? `<small>You: ${SHORT[my]}</small>` : ''}${going ? `<small>${going} going</small>` : ''}${n.gone ? '<small>Sold out</small>' : ''}</button>`; }).join('')}</div></section>`;
+        return `<button type="button" class="s${COLOUR[my] || 0}" data-a="gig" data-v="${esc(n.slug)}" aria-pressed="${n.slug === S.gig.slug}">${stack(n.day)}${my ? `<small>You: ${SHORT[my]}</small>` : ''}${going ? `<small>${going} going</small>` : ''}${n.gone ? '<small>Sold out</small>' : ''}</button>`; }).join('')}</div></section>`;
   }
 
   function pre() {
@@ -423,8 +425,8 @@ input,textarea{font:inherit;width:100%;border:3px solid var(--k);border-radius:0
   // One person's page: every ticket and payment behind the total, so either of them can check it.
   function book(k, e) {
     const way = k.net < 0 ? -1 : 1, amt = c => (c * way < 0 ? '-' : '') + cash(c), N = esc(k.name);
-    const tick = t => `<div class="ln">${t.gig ? `<button type="button" class="plain" data-a="gig" data-v="${esc(t.gig)}">${esc(t.label)}</button>` : `<span>${esc(t.label)}</span>`}<b>${t.done ? 'Paid back' : t.cents === null ? 'No price yet' : amt(t.mine ? t.cents : -t.cents)}</b>${t.cents === null && !t.done && t.gig ? `<small>${t.mine ? N + ' can add it' : 'Add it'} with "Change my answer"</small>` : ''}</div>`;
-    const mine = k.tickets.filter(t => t.mine), his = k.tickets.filter(t => !t.mine), day = p => esc(p.day.replace(' ' + S.today.slice(0, 4), ''));
+    const tick = t => `<div class="ln">${t.gig ? `<button type="button" class="plain" data-a="gig" data-v="${esc(t.gig)}">${date(t.label)}</button>` : `<span>${date(t.label)}</span>`}<b>${t.done ? 'Paid back' : t.cents === null ? 'No price yet' : amt(t.mine ? t.cents : -t.cents)}</b>${t.cents === null && !t.done && t.gig ? `<small>${t.mine ? N + ' can add it' : 'Add it'} with "Change my answer"</small>` : ''}</div>`;
+    const mine = k.tickets.filter(t => t.mine), his = k.tickets.filter(t => !t.mine), day = p => date(p.day.replace(' ' + S.today.slice(0, 4), ''));
     const pay = p => `<div class="ln"><span>${p.gone ? '<s>' : ''}${day(p)}, ${p.out ? 'you paid' : N + ' paid you'}${p.gone ? '</s>' : ''}<small>${p.gone ? `Removed by ${esc(p.gone)}` : `Added by ${p.by ? esc(p.by) : 'you'}`}</small></span><b>${p.gone ? `<s>${cash(p.cents)}</s>` : amt(p.out ? -p.cents : p.cents)}</b>${p.gone || k.over ? '' : `<button type="button" class="plain" data-a="unpay" data-v="${p.row}">Remove</button>`}</div>`;
     const verb = k.net > 0 ? `I paid ${N}` : `${N} paid me`;
     return `<section class="box sum"><h2>You and ${N}</h2>${mine.length ? `<h3>${N} bought for you</h3>${mine.map(tick).join('')}` : ''}${his.length ? `<h3>You bought for ${N}</h3>${his.map(tick).join('')}` : ''}${k.payments.length ? `<h3>Payments</h3>${k.payments.map(pay).join('')}` : ''}
@@ -437,7 +439,7 @@ input,textarea{font:inherit;width:100%;border:3px solid var(--k);border-radius:0
     const tag = g => g.off ? 'Cancelled' : say(g.status) || (S.host ? (g.shared ? 'Shared, waiting for you' : g.skipped ? 'Ignored' : 'Not shared') : 'Waiting for your answer');
     return `<div class="box"><h2>${S.host ? 'All gigs' : 'My gigs'}</h2>${S.gigs.length ? '' : `<p>Nothing yet. ${S.host ? 'New gigs appear here.' : 'Gigs appear here when ' + esc(S.names[0]) + ' shares them.'}</p>`}</div>` +
       (S.owe || S.owed ? `<button type="button" class="row" data-a="money"><span class="d s0">Money</span><span class="t">${[S.owe && `You owe ${cash(S.owe)}`, S.owed && `You're owed ${cash(S.owed)}`].filter(Boolean).join('<br>')}</span></button>` : '') +
-      S.gigs.map(g => `<button type="button" class="row" data-a="gig" data-v="${esc(g.slug)}"><span class="d s${COLOUR[g.status] || 0}">${esc(g.day)}${g.nights > 1 ? `<br>${g.nights} nights` : ''}</span><span class="t"><b>${esc(g.band)}</b>${esc(g.venue)}<br>${esc(tag(g))}${(g.ask || []).map(x => `<br><strong>${esc(x)}</strong>`).join('')}</span></button>`).join('');
+      S.gigs.map(g => `<button type="button" class="row" data-a="gig" data-v="${esc(g.slug)}"><span class="d s${COLOUR[g.status] || 0}">${stack(g.day)}${g.nights > 1 ? `<br>${g.nights} nights` : ''}</span><span class="t"><b>${esc(g.band)}</b>${esc(g.venue)}<br>${esc(tag(g))}${(g.ask || []).map(x => `<br><strong>${date(x)}</strong>`).join('')}</span></button>`).join('');
   }
 
   function cal() {
@@ -457,8 +459,8 @@ input,textarea{font:inherit;width:100%;border:3px solid var(--k);border-radius:0
       cells += '<span></span>'.repeat((7 - lead(next)) % 7);
       const mine = S.cal.filter(g => utc(g.date) >= first && utc(g.date) < next);
       h += `<section class="month"><h2>${nice(first, {month: 'long', year: 'numeric'})}</h2><div class="days">${['M', 'T', 'W', 'T', 'F', 'S', 'S'].map(x => `<span class="wd" aria-hidden="true">${x}</span>`).join('')}${cells}</div>
-        <div class="list">${mine.map(g => { const [wd, n] = g.day.split(' '), T = g.open ? 'button' : 'div';
-          return `<${T} ${g.open ? 'type="button" data-a="gig"' : ''} class="row" data-v="${esc(g.slug)}" data-day="${g.date}"><span class="d s${COLOUR[g.status]}">${esc(wd + ' ' + n)}</span><span class="t"><b>${esc(g.band)}</b>${esc(g.venue)}${g.time ? '<br>' + esc(g.time) : ''}<br>${/going|ticket/.test(g.status) ? g.status : 'Deciding'}</span></${T}>`; }).join('')}</div></section>`;
+        <div class="list">${mine.map(g => { const T = g.open ? 'button' : 'div';
+          return `<${T} ${g.open ? 'type="button" data-a="gig"' : ''} class="row" data-v="${esc(g.slug)}" data-day="${g.date}"><span class="d s${COLOUR[g.status]}">${stack(g.day)}</span><span class="t"><b>${esc(g.band)}</b>${esc(g.venue)}${g.time ? '<br>' + esc(g.time) : ''}<br>${/going|ticket/.test(g.status) ? g.status : 'Deciding'}</span></${T}>`; }).join('')}</div></section>`;
       first = next;
     }
     return h;
